@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Slipway · Corran Boatyard board</title>
+<meta name="description" content="Which bay holds which boat at Corran Boatyard, and which boats can go out on the next tide.">
+<link rel="canonical" href="https://slipway.example/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Slipway · Corran Boatyard board">
+<meta property="og:description" content="Which bay holds which boat, and which can go out on the next tide.">
+<meta property="og:url" content="https://slipway.example/">
+<meta property="og:image" content="https://slipway.example/card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The board: high water at 16:40 and six bays.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23fff' d='M0 0h32v32H0z'/%3E%3Cpath d='M2 22Q10 22 16 10t14-2' fill='none' stroke='%23000' stroke-width='3'/%3E%3Ccircle cx='9' cy='20' r='4' fill='%23ff4136' stroke='%23000' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..700&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="board.css">
+</head>
+<body>
+<main class="sheet">
+  <header>
+    <div class="block"><h1 class="name">Slipway</h1><span class="inks" aria-hidden="true"></span></div>
+    <p class="where"><span id="yard"></span><time id="now"></time></p>
+  </header>
+  <section aria-labelledby="tide-title">
+    <h2 id="tide-title">Next launch tide</h2><div class="band"></div>
+    <div class="tide">
+      <div class="facts">
+        <p class="figure" id="high"></p>
+        <p id="line"></p>
+        <dl class="box" id="facts"></dl>
+      </div>
+      <svg id="drawing" role="img"></svg>
+    </div>
+  </section>
+  <section aria-labelledby="bays-title">
+    <h2 id="bays-title">Bays</h2><div class="dash"></div>
+    <table class="bays" role="table">
+      <thead role="rowgroup"><tr role="row"><th role="columnheader">Bay</th><th role="columnheader">Boat</th><th role="columnheader">Length, draft</th><th role="columnheader">Work</th><th role="columnheader">Who</th><th role="columnheader">State</th><th role="columnheader">On this tide</th></tr></thead>
+      <tbody class="box" role="rowgroup" id="bays"></tbody>
+    </table>
+  </section>
+</main>
+<dialog id="panel" aria-labelledby="panel-title">
+  <div class="panel-head"><h2 id="panel-title"></h2><button type="button" id="close">Close</button></div><div class="dash"></div>
+  <dl class="box" id="boat"></dl>
+  <h3 id="jobs-title"></h3>
+  <ul class="box" id="jobs"></ul>
+  <button type="button" class="act" id="copy"><span>Copy the owner's link</span><span>Link copied</span></button>
+  <p class="sr" role="status" id="said"></p>
+</dialog>
+<script src="data.js"></script>
+<script src="board.js"></script>
+</body>
+</html>

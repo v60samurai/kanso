@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taste · title-block</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..700;1,62..125,400..700&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<style>
+  :root { --canvas: #dcdcdc; --canvas-ink: #5f5f5f; }
+  :root {
+    --taste-track: .035em;
+    --taste-ground: #ffffff;
+    --taste-desk: #eeeeee;
+    --taste-ink: #000000;
+    --taste-ink-soft: #999999;
+    --taste-line: #aaaaaa;
+    --taste-line-soft: #bfbfbf;
+    --taste-accent: #ffb700;
+    --taste-go: #00794c;
+    --taste-stop: #ff4136;
+    --taste-offset: 2px 2px 0 #bbbbbb;
+    --taste-sans: Archivo, "Helvetica Neue", Arial, sans-serif;
+    --taste-mono: "JetBrains Mono", ui-monospace, monospace;
+  }
+</style>
+<script src="canvas.js"></script>
+</head>
+<body>
+<!--
+TASTE · title-block
+From: v1
+Change: auto: body set wider to match the source's line lengths, name at 78% width, tags in 500
+Source:   https://usgraphics.com, first screen at 1440px · captured 2026-12-17
+Feels:    a printed title block; black rules on white paper, one text size, colour only as ink swatches
+Rules:    - One size does the work: 14px body at 1.5, 14px bold headings; only the name is bigger, 16px
+          - Regular text is tracked +0.035em, so a 14px line runs as wide as the source's; bold stays at 0
+          - Every box is square: 1px rule, radius 0, and a hard 2px 2px 0 offset in #bbb or #ddd, never a blur
+          - Black 1px rules mark what you press, and it inverts to black in 0ms; #aaa rules mark what you read
+          - A section opens with a 14px bold title, then a full-width 1px dashed black rule 8px under it
+          - Solid colour covers under 2% of the page: amber to act, green for live, a 10px red dot for here
+Swaps:    Univers → Archivo, whose width axis also covers Univers Condensed. Berkeley Mono → JetBrains Mono. Both licensed
+Avoid:    rounded cards, soft shadows, tinted panels, big headlines, fades on hover, colour used as decoration
+Note:     source.png is the reference: not committed, remove it before sharing
+          The phone layout could not be captured, so no rule here speaks for it
+-->
+
+<template id="source" data-name="Source · first screen, 1440 × 900" data-w="720">
+  <style>
+    :host { display: block; background: #eeeeee; font: 13px/20px var(--taste-sans); color: #000; }
+    img { display: block; width: 100%; }
+    p { margin: 0; padding: 12px 16px; border-top: 1px solid var(--taste-line); background: #fff; }
+  </style>
+  <img src="source.png" alt="First screen of usgraphics.com" onerror="this.replaceWith('')">
+  <p>usgraphics.com, 2026-12-17. The reference, kept on the machine that extracted it.</p>
+</template>
+
+<template id="palette" data-name="Palette · paper, black and three inks" data-w="680">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font: 14px/21px var(--taste-sans); letter-spacing: var(--taste-track); }
+    .wrap { padding: 28px; }
+    .strip { display: flex; height: 112px; border: 1px solid var(--taste-ink); box-shadow: var(--taste-offset); }
+    .keys { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px 16px; margin-top: 28px; }
+    .keys i { display: block; width: 23px; height: 9px; margin-bottom: 8px; outline: 1px solid var(--taste-line); }
+    .keys b { letter-spacing: 0; font: 400 13px/18px var(--taste-mono); }
+    .role { font-size: 13px; line-height: 18px; color: #666; }
+  </style>
+  <div class="wrap">
+    <div class="strip">
+      <div style="flex:54;background:#ffffff"></div><div style="flex:34;background:#eeeeee"></div><div style="flex:6;background:#000000"></div><div style="flex:3;background:#aaaaaa"></div><div style="flex:1.4;background:#00794c"></div><div style="flex:1;background:#ffb700"></div><div style="flex:.6;background:#ff4136"></div>
+    </div>
+    <div class="keys">
+      <div><i style="background:#ffffff"></i><b>#ffffff</b><div class="role">sheet, every surface</div></div>
+      <div><i style="background:#eeeeee"></i><b>#eeeeee</b><div class="role">desk, outside the sheet</div></div>
+      <div><i style="background:#000000"></i><b>#000000</b><div class="role">text, rules you press</div></div>
+      <div><i style="background:#999999"></i><b>#999999</b><div class="role">imprint text</div></div>
+      <div><i style="background:#aaaaaa"></i><b>#aaaaaa</b><div class="role">rules you read</div></div>
+      <div><i style="background:#ffb700"></i><b>#ffb700</b><div class="role">the one action</div></div>
+      <div><i style="background:#00794c"></i><b>#00794c</b><div class="role">live, in service</div></div>
+      <div><i style="background:#ff4136"></i><b>#ff4136</b><div class="role">the dot, you are here</div></div>
+    </div>
+  </div>
+</template>
+
+<template id="fonts" data-name="Fonts · one grotesque in two widths, one mono" data-w="680">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font-family: var(--taste-sans); }
+    .card { padding: 28px; }
+    .row { display: grid; grid-template-columns: 148px 1fr; gap: 24px; align-items: center; padding: 18px 0; border-top: 1px dashed var(--taste-ink); }
+    .row:first-child { border-top: 0; padding-top: 0; }
+    .aa { font-size: 92px; line-height: .86; }
+    .set { font-size: 14px; line-height: 21px; overflow-wrap: anywhere; }
+    .use { display: flex; justify-content: space-between; gap: 16px; font-size: 14px; line-height: 20px; padding: 5px 0; border-bottom: 1px solid var(--taste-line-soft); }
+    .use:first-of-type { margin-top: 10px; } .use:last-child { border-bottom: 0; }
+    .use span { color: #666; font: 400 13px/20px var(--taste-sans); }
+  </style>
+  <div class="card">
+    <div class="row"><div class="aa" style="font-weight:400">Aa</div><div><div class="set">ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789</div>
+      <div class="use" style="font-weight:400;letter-spacing:var(--taste-track)">Ruling pens and lead holders <span>Archivo 400, everything you read</span></div>
+      <div class="use" style="font-weight:700">Ruling pens and lead holders <span>Archivo 700, section titles</span></div></div></div>
+    <div class="row"><div class="aa" style="font-weight:700;font-stretch:78%">Aa</div><div><div class="set" style="font-stretch:75%">ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789</div>
+      <div class="use" style="font-weight:700;font-stretch:78%;font-size:16px">Ruling pens and lead holders <span>Archivo 700 at 78% width, the name</span></div>
+      <div class="use" style="font-weight:400;font-stretch:75%;font-size:11.2px;text-transform:uppercase">Ruling pens and lead holders <span>400 at 75% width, imprint</span></div></div></div>
+    <div class="row"><div class="aa" style="font-family:var(--taste-mono);font-weight:400;font-size:80px">Aa</div><div><div class="set" style="font-family:var(--taste-mono)">ABCDEFGHIJKLMNOPQRSTUVWXYZ 0123456789</div>
+      <div class="use" style="font-family:var(--taste-mono);font-weight:500;letter-spacing:.1em;text-transform:uppercase">Rev 2.0.4 <span style="letter-spacing:0;text-transform:none">JetBrains Mono 500, tags and codes</span></div></div></div>
+  </div>
+</template>
+
+<template id="type-scale" data-name="Type scale · five styles, two sizes apart" data-w="680">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font-family: var(--taste-sans); }
+    .row { display: grid; grid-template-columns: 1fr 250px; align-items: baseline; gap: 24px; padding: 13px 28px; border-top: 1px solid var(--taste-line-soft); }
+    .row:first-child { border-top: 0; padding-top: 26px; } .row:last-child { padding-bottom: 26px; }
+    .label { font: 400 12px/18px var(--taste-mono); color: #666; }
+  </style>
+  <div class="row"><span style="font:700 16px/19px var(--taste-sans);font-stretch:78%">Halden Instrument Works</span><span class="label">name · 700 at 78% · 16/19 · 0</span></div>
+  <div class="row"><span style="font:700 14px/17px var(--taste-sans)">Care of the nib</span><span class="label">section · 700 · 14/17 · 0</span></div>
+  <div class="row"><span style="font:400 14px/21px var(--taste-sans);letter-spacing:var(--taste-track)">Rinse in warm water and dry flat.</span><span class="label">body · 400 · 14/21 · 0.035em</span></div>
+  <div class="row"><span style="font:500 14px/17px var(--taste-mono);letter-spacing:.1em">LOT 0418</span><span class="label">tag · mono 500 · 14/17 · 0.1em</span></div>
+  <div class="row"><span style="font:400 11.2px/21px var(--taste-sans);font-stretch:75%;text-transform:uppercase;color:var(--taste-ink-soft)">Printed on demand. Keep this sheet.</span><span class="label">imprint · 400 at 75% · 11.2/21 · 0</span></div>
+</template>
+
+<template id="signature" data-name="Signature · the title block, with its ink bar" data-w="840">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font: 14px/21px var(--taste-sans); letter-spacing: var(--taste-track); border: 1px solid var(--taste-line); box-sizing: border-box; }
+    .sheet { padding: 14px 19px 28px; }
+    header { display: flex; align-items: center; gap: 14px; height: 20px; }
+    .name { font-weight: 700; font-size: 16px; font-stretch: 78%; letter-spacing: 0; white-space: nowrap; }
+    .bar { flex: 1; display: grid; grid-template-columns: repeat(26, 1fr); gap: 1.4px; height: 9px; }
+    nav { display: grid; grid-template-columns: repeat(6, 1fr); gap: 11.2px; margin-top: 9px; }
+    nav a { display: flex; align-items: center; justify-content: center; gap: 6px; height: 20px; border: 1px solid var(--taste-ink); background: #fff; color: inherit; text-decoration: none; line-height: 1; box-shadow: var(--taste-offset); }
+    nav a:hover { background: #000; color: #fff; } nav a:focus-visible { outline: 2px solid #002dce; outline-offset: 2px; }
+    .dot { width: 8px; height: 8px; border: 1px solid #000; border-radius: 6px; background: var(--taste-stop); }
+    h3 { letter-spacing: 0; margin: 31px 0 8px; font-size: 14px; line-height: 17px; }
+    .dots { height: 14px; background: radial-gradient(#777777 .5px, transparent 1px) 0 0 / 3px 3px; }
+    .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 28px; }
+    p { margin: 0 0 14px; } blockquote { margin: 0 14px 0 0; padding: 4px 0 4px 11px; border-left: 1px solid #000; }
+    svg { display: block; width: 100%; }
+  </style>
+  <div class="sheet">
+    <header><span class="name">Halden Drafting Supply</span><span class="bar" role="img" aria-label="A print control bar: process inks, greys and spot colours">
+      <i style="background:#ed1c24"></i><i style="background:#00a651"></i><i style="background:#2e3192"></i><i style="background:#00aeef"></i><i style="background:#fff200"></i><i style="background:#ec008c"></i><i style="background:#000"></i><i></i><i style="background:#e6e7e8"></i><i style="background:#d1d3d4"></i><i style="background:#bcbec0"></i><i style="background:#a7a9ac"></i><i style="background:#939598"></i><i style="background:#808285"></i><i style="background:#6d6e71"></i><i style="background:#58595b"></i><i style="background:#414042"></i><i style="background:#231f20"></i><i style="background:#658d3c"></i><i style="background:#007a61"></i><i style="background:#184898"></i><i style="background:#613393"></i><i style="background:#a42067"></i><i style="background:#c22032"></i><i style="background:#bc4c27"></i><i style="background:#f7b718"></i></span></header>
+    <nav aria-label="Example"><a href="#"><span class="dot"></span>Counter</a><a href="#">Pens</a><a href="#">Rules</a><a href="#">Paper</a><a href="#">Repairs</a><a href="#">Account</a></nav>
+    <h3>Counter</h3><div class="dots"></div>
+    <div class="cols"><div><p>Instruments for people who still draw by hand.</p><blockquote><em>Line:</em> the mark left by a point that moved. Everything we stock is judged by the line it leaves.</blockquote></div>
+      <svg viewBox="0 0 386 128" role="img" aria-label="A bow compass drawing an arc"><g fill="none" stroke="#000" stroke-width="1.4"><path d="M120 12v14M112 26h16v12h-16zM114 38 78 112M126 38l52 70"/><path d="M96 75q28 14 56 0" /><path d="M78 112l-3 9M178 108l5 9"/><circle cx="120" cy="32" r="2.5" fill="#000"/></g><path d="M183 117A108 108 0 0 1 132 126" fill="none" stroke="#000" stroke-width="1.4"/><path d="M183 117A108 108 0 0 0 150 43" fill="none" stroke="#777" stroke-dasharray="4 4"/><g stroke="#aaa" fill="none"><path d="M75 121h300M183 12v112" stroke-dasharray="1 4"/></g><g font-family="JetBrains Mono, monospace" font-size="11" fill="#000" letter-spacing="1"><text x="214" y="36">R 108.0</text><text x="214" y="54">LEAD 0.5</text></g></svg></div>
+  </div>
+</template>
+
+<template id="button" data-name="Button · boxed link, action and live, every state" data-w="600">
+  <style>
+    :host { display: block; background: var(--taste-ground); font: 14px/1 var(--taste-sans); letter-spacing: var(--taste-track); }
+    .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px 16px; padding: 28px; justify-items: start; align-items: center; }
+    .label { font: 12px var(--taste-mono); color: #666; }
+    button { font: inherit; letter-spacing: inherit; color: #000; background: #fff; border: 1px solid #000; border-radius: 0; padding: 4px 7px; min-width: 108px; box-shadow: var(--taste-offset); cursor: pointer; }
+    .act { background: var(--taste-accent); } .live { background: var(--taste-go); color: #fff; font-weight: 700; letter-spacing: 0; }
+    button:hover, button.is-hover { background: #000; color: #fff; }
+    button:active, button.is-press { background: #000; color: #fff; box-shadow: none; transform: translate(2px, 2px); }
+    button:focus-visible, button.is-focus { outline: 2px solid #002dce; outline-offset: 2px; }
+  </style>
+  <div class="grid">
+    <span class="label">rest</span><span class="label">hover</span><span class="label">press</span><span class="label">focus</span>
+    <button>Catalogue</button><button class="is-hover">Catalogue</button><button class="is-press">Catalogue</button><button class="is-focus">Catalogue</button>
+    <button class="act">Order →</button><button class="act is-hover">Order →</button><button class="act is-press">Order →</button><button class="act is-focus">Order →</button>
+    <button class="live">In stock →</button><button class="live is-hover">In stock →</button><button class="live is-press">In stock →</button><button class="live is-focus">In stock →</button>
+  </div>
+</template>
+
+<template id="table" data-name="List row · ruled table with a heavy left edge" data-w="452">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: #000; font: 14px/19.6px var(--taste-sans); letter-spacing: var(--taste-track); }
+    .wrap { padding: 28px; } b { letter-spacing: 0; display: block; line-height: 17px; margin-bottom: 8px; }
+    table { width: 100%; border-collapse: collapse; border: 1px solid var(--taste-line); border-left: 4px solid var(--taste-line); border-top: 2px dotted #dddddd; box-shadow: 2px 2px 0 #dddddd; }
+    td { padding: 2.8px 5.6px; border-bottom: 1px solid var(--taste-line-soft); } tr:last-child td { border-bottom: 0; }
+  </style>
+  <div class="wrap"><b>House rules</b><table>
+    <tr><td>Measure, then cut.</td></tr><tr><td>Label every drawer.</td></tr><tr><td>Sharpen before you blame the paper.</td></tr><tr><td>A line has one weight from end to end, and the hand that drew it should not show.</td></tr><tr><td>Leave the bench square.</td></tr></table></div>
+</template>
+
+<template id="rules" data-name="Rules · dashed, dotted band, hairline" data-w="452">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: #000; font: 700 14px/17px var(--taste-sans); }
+    .wrap { padding: 28px; display: grid; gap: 28px; } div div { margin-top: 8px; }
+    .dash { border-top: 1px dashed #000; } .dots { height: 14px; background: radial-gradient(#777777 .5px, transparent 1px) 0 0 / 3px 3px; } .hair { border-top: 1px solid #cccccc; }
+  </style>
+  <div class="wrap"><div>The page<div class="dots"></div></div><div>A section<div class="dash"></div></div><div>The imprint<div class="hair"></div></div></div>
+</template>
+
+<template id="tags" data-name="Tag · filled and dashed, in mono" data-w="300">
+  <style>
+    :host { display: block; background: var(--taste-ground); font: 500 14px/17px var(--taste-mono); letter-spacing: .1em; color: #000; }
+    .wrap { display: flex; gap: 4px; padding: 28px; } span { padding: 0 4px; border: 1px dotted #000; }
+    .on { background: var(--taste-go); border-color: #000; color: #fff; }
+  </style>
+  <div class="wrap"><span class="on">OPEN</span><span>REV.12</span></div>
+</template>
+
+<template id="plates" data-name="Plate · square tile, one black mark" data-w="452">
+  <style>
+    :host { display: block; background: var(--taste-ground); }
+    .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 11.2px; padding: 28px; }
+    .tile { aspect-ratio: 1; display: grid; place-items: center; border: 1px solid var(--taste-line); box-shadow: 2px 2px 0 #dddddd; }
+  </style>
+  <div class="wrap">
+    <div class="tile"><svg width="88" height="88" viewBox="0 0 88 88" role="img" aria-label="A set square"><path d="M8 80V8l72 72zM24 64h18L24 46z" fill="#000" fill-rule="evenodd"/></svg></div>
+    <div class="tile"><svg width="92" height="92" viewBox="0 0 92 92" role="img" aria-label="A protractor"><g fill="none" stroke="#000" stroke-width="4"><path d="M6 66a40 40 0 0 1 80 0z"/><path d="M46 66V26M46 66 18 38M46 66l28-28"/></g></svg></div>
+  </div>
+</template>
+
+<template id="application" data-name="Application · a repair docket" data-w="452">
+  <style>
+    :host { display: block; background: var(--taste-desk); color: #000; font: 14px/21px var(--taste-sans); letter-spacing: var(--taste-track); }
+    .desk { padding: 24px; } .sheet { background: #fff; border: 1px solid var(--taste-line); box-shadow: 2px 2px 0 #dddddd; padding: 14px 19px 19px; }
+    header { display: flex; justify-content: space-between; align-items: center; } h3 { letter-spacing: 0; margin: 0; font-size: 14px; }
+    .tag { font: 500 14px/17px var(--taste-mono); letter-spacing: .1em; padding: 0 4px; border: 1px dotted #000; }
+    .dash { border-top: 1px dashed #000; margin: 8px 0 14px; }
+    dl { margin: 0 0 19px; border: 1px solid var(--taste-line); border-left-width: 4px; box-shadow: 2px 2px 0 #dddddd; } dl div { display: grid; grid-template-columns: 112px 1fr; padding: 2.8px 5.6px; border-bottom: 1px solid var(--taste-line-soft); } dl div:last-child { border: 0; } dt { color: #666; } dd { margin: 0; }
+    footer { display: flex; gap: 11.2px; } button { font: 14px/1 var(--taste-sans); letter-spacing: var(--taste-track); color: #000; padding: 4px 10px; background: #fff; border: 1px solid #000; border-radius: 0; box-shadow: var(--taste-offset); cursor: pointer; } .act { background: var(--taste-accent); }
+    button:hover { background: #000; color: #fff; } button:active { transform: translate(2px, 2px); box-shadow: none; } button:focus-visible { outline: 2px solid #002dce; outline-offset: 2px; }
+  </style>
+  <div class="desk"><div class="sheet"><header><h3>Repair docket</h3><span class="tag">No. 0731</span></header><div class="dash"></div>
+    <dl><div><dt>Instrument</dt><dd>Bow compass, 140 mm</dd></div><div><dt>Fault</dt><dd>The hinge slips when the legs pass 60 degrees</dd></div><div><dt>Promised</dt><dd>Friday, before noon</dd></div></dl>
+    <footer><button class="act">Accept repair</button><button>Print</button></footer></div></div>
+</template>
+</body>
+</html>

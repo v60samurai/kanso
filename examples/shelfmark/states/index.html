@@ -1,0 +1,180 @@
+<!doctype html>
+<!-- Throwaway. Every state of the counter on one page, with the real page inside, untouched. Delete this folder when you are done.
+     The switcher is Jakub Krehel's, from the state-machine skill (MIT, see THIRD_PARTY_NOTICES.md). -->
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Shelfmark · every state</title>
+<style>
+body { margin: 0; background: #888; }
+iframe { display: block; width: 100%; max-width: 390px; height: calc(100dvh - 48px); min-height: 640px; border: 0; background: #fff; }
+.state-page {
+  container: state-page / inline-size;
+    padding: 24px;
+}
+
+.state-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 390px;
+  margin-inline: auto;
+}
+
+.state-switcher {
+  all: unset;
+  display: none;
+  flex-direction: column;
+  gap: 16px;
+  max-height: calc(100dvh - 48px);
+  overflow-y: auto;
+  scrollbar-width: none;
+  padding: 6px;
+  border-radius: 14px;
+  background: rgb(20 20 20 / 0.92);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1);
+  font: 13px/1 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  user-select: none;
+}
+
+.state-switcher-group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.state-switcher-heading {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px 6px;
+  font-size: 11px;
+  font-weight: 500;
+  color: rgb(255 255 255 / 0.45);
+}
+
+.state-switcher button {
+  all: unset;
+  flex: none;
+  padding: 8px 10px;
+  border-radius: 8px;
+  font: inherit;
+  color: rgb(255 255 255 / 0.6);
+  cursor: pointer;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition: color 200ms ease-out, font-weight 200ms ease-out;
+}
+
+.state-switcher button:hover {
+  color: rgb(255 255 255 / 0.85);
+}
+
+.state-switcher button[aria-pressed="true"] {
+  background: rgb(255 255 255 / 0.14);
+  color: rgb(255 255 255);
+  font-weight: 500;
+}
+
+.state-switcher button:focus-visible {
+  outline: 2px solid;
+  outline-color: auto;
+  outline-offset: 2px;
+}
+
+.state-switcher-select {
+  position: relative;
+  align-self: flex-start;
+  max-width: 100%;
+  color: rgb(255 255 255);
+}
+
+.state-switcher-select select {
+  all: unset;
+  box-sizing: border-box;
+  max-width: 100%;
+  padding: 10px 36px 10px 16px;
+  border-radius: 999px;
+  background: rgb(20 20 20 / 0.92);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1);
+  font: 500 13px/1 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  cursor: pointer;
+}
+
+.state-switcher-select select:focus-visible {
+  outline: 2px solid;
+  outline-color: auto;
+  outline-offset: 2px;
+}
+
+.state-switcher-select svg {
+  position: absolute;
+  top: 50%;
+  right: 14px;
+  translate: 0 -50%;
+  pointer-events: none;
+  color: rgb(255 255 255 / 0.6);
+}
+
+/* 208px list + 24px gap + 390px phone */
+@container state-page (min-width: 622px) {
+  .state-layout {
+    display: grid;
+    grid-template-columns: 208px 390px;
+    justify-content: center;
+    gap: 24px;
+    align-items: start;
+    max-width: none;
+  }
+
+  .state-switcher {
+    display: flex;
+    position: sticky;
+    top: 24px;
+  }
+
+  .state-switcher-select {
+    display: none;
+  }
+}
+</style>
+<div class="state-page"><div class="state-layout">
+  <nav class="state-switcher" aria-label="States"></nav>
+  <div class="state-switcher-select"><select aria-label="State"></select><svg aria-hidden="true" viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6 4 4 4-4" /></svg></div>
+  <div class="state-stage"><iframe title="The counter"></iframe></div>
+</div></div>
+<script>
+// id, label, the page's own params, and what to do once it is open. Nothing here adds a branch to the page.
+const lend = no => d => { d.getElementById('member').value = no; d.getElementById('member').form.requestSubmit(); };
+const GROUPS = {
+  Search: [['ready', 'Nothing typed', ''], ['none', 'No match', 'tool=sandr'], ['two', 'Two match', 'tool=drill'], ['many', 'Too many match', 'data=worst&tool=clamp']],
+  Tool: [['on-shelf', 'On its shelf', 'tool=T-0731'], ['out', 'Out until today', 'tool=T-0042'], ['out-later', 'Out until later', 'tool=T-0290'], ['late', 'Late', 'tool=T-0188'], ['repair', 'In repair', 'tool=T-0555'], ['bare', 'No parts, no notes', 'tool=T-0610']],
+  Lending: [['no-number', 'No member number', 'tool=T-0731', lend('')], ['wrong-number', 'Wrong member number', 'tool=T-0731', lend('0421')], ['lent', 'Just lent', 'tool=T-0731', lend('0412')], ['back', 'Just taken back', 'tool=T-0188', d => d.getElementById('back').click()]],
+  Today: [['nothing-due', 'Nothing due', 'data=empty']],
+};
+const list = Object.values(GROUPS).flat(), nav = document.querySelector('nav'), select = document.querySelector('select'), frame = document.querySelector('iframe');
+const arrow = '<svg aria-hidden="true" viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v4a3 3 0 0 0 3 3h7" /><path d="m10 7 3 3-3 3" /></svg>';
+for (const [g, states] of Object.entries(GROUPS)) {
+  const id = `states-${g.toLowerCase()}`;
+  nav.insertAdjacentHTML('beforeend', `<div class="state-switcher-group" role="group" aria-labelledby="${id}"><span class="state-switcher-heading" id="${id}">${arrow}${g}</span>${states.map(([s, label]) => `<button type="button" data-state="${s}">${label}</button>`).join('')}</div>`);
+  select.insertAdjacentHTML('beforeend', `<optgroup label="${g}">${states.map(([s, label]) => `<option value="${s}">${label}</option>`).join('')}</optgroup>`);
+}
+const current = () => list.find(s => s[0] === new URLSearchParams(location.search).get('__state')) ?? list[0];
+function render() {
+  const [id, , query, then] = current();
+  for (const b of nav.querySelectorAll('button')) { b.setAttribute('aria-pressed', b.dataset.state === id); if (b.dataset.state === id) b.scrollIntoView({ block: 'nearest' }); }
+  select.value = id;
+  frame.onload = () => { then?.(frame.contentDocument); frame.contentDocument.addEventListener('keydown', key); nav.querySelector('[aria-pressed=true]').focus({ preventScroll: true }); }; // a state that ends in a field must not trap the arrow keys
+  frame.contentWindow.location.replace(`../index.html?${query}`);
+}
+const go = id => { const u = new URL(location); u.searchParams.set('__state', id); history.replaceState(null, '', u); render(); };
+function key(e) {
+  if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey || e.shiftKey || e.target.closest?.('input, textarea, select, [contenteditable]')) return;
+  const step = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+  if (step) { e.preventDefault(); const i = list.indexOf(current()) + step; if (list[i]) go(list[i][0]); }
+  if (e.key.toLowerCase() === 'h') for (const x of [nav, document.querySelector('.state-switcher-select')]) x.hidden = !x.hidden, x.style.display = x.hidden ? 'none' : '';
+}
+nav.addEventListener('click', e => { const b = e.target.closest('button'); if (b) go(b.dataset.state); });
+select.addEventListener('change', () => go(select.value));
+addEventListener('keydown', key); render();
+</script>
+</html>

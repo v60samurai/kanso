@@ -1,0 +1,337 @@
+{
+  "version": 2,
+  "title": "Shelfmark, the counter",
+  "route": "new-product",
+  "started": "2026-12-17T15:56:35.151Z",
+  "dryRun": "two dry runs on fictional PRDs",
+  "signals": {
+    "phone": {
+      "on": true,
+      "why": "the volunteer is in the racks with a phone in one hand"
+    },
+    "a11y": {
+      "on": true,
+      "why": "it must work without a mouse, with a scanner that types and presses Enter"
+    },
+    "states": {
+      "on": true,
+      "why": "a tool is on its shelf, out, late, or in repair, and each allows something else"
+    },
+    "undecided": {
+      "on": false,
+      "why": "not in the job"
+    },
+    "options": {
+      "on": false,
+      "why": "not in the job"
+    },
+    "how-built": {
+      "on": false,
+      "why": "not in the job"
+    },
+    "unnamed-motion": {
+      "on": false,
+      "why": "not in the job"
+    },
+    "moves": {
+      "on": false,
+      "why": "not in the job"
+    },
+    "finger": {
+      "on": false,
+      "why": "not in the job"
+    },
+    "together": {
+      "on": false,
+      "why": "not in the job"
+    },
+    "opens": {
+      "on": false,
+      "why": "not in the job"
+    },
+    "stutters": {
+      "on": false,
+      "why": "not in the job"
+    },
+    "gap": {
+      "on": false,
+      "why": "not in the job"
+    },
+    "scenarios": {
+      "on": false,
+      "why": "not in the job"
+    },
+    "faux-ui": {
+      "on": false,
+      "why": "not in the job"
+    },
+    "public-page": {
+      "on": false,
+      "why": "not in the job"
+    },
+    "sonner": {
+      "on": false,
+      "why": "read from the repo"
+    }
+  },
+  "steps": {
+    "Paper": {
+      "status": "done",
+      "at": "2026-12-17T16:00:46.443Z",
+      "evidence": "https://app.paper.design/file/01MA2BH2VZHE55KBF5DKA1GB7V/Pa2"
+    },
+    "create-design-md": {
+      "status": "done",
+      "at": "2026-12-17T16:00:49.310Z",
+      "evidence": "DESIGN.md: lint 0 errors, 1 warning (no color called primary, on purpose). The export carries every group. New against Slipway: the field style and the 32px control"
+    },
+    "build-design": {
+      "status": "done",
+      "at": "2026-12-17T16:02:50.161Z",
+      "evidence": "Built from the v1 frames at 1440 and 390, compared side by side by screenshot. The line is the ink bar: a colour that does not fit now leaves whole instead of as a sliver"
+    },
+    "break-ui": {
+      "status": "done",
+      "at": "2026-12-17T16:03:35.990Z",
+      "evidence": "Worst data at 320, 390, 900 and 1440: 93-character name, 31-letter word, no parts, no notes, no reason for a repair, 140 days late, 76 tools with one name, markup typed as a search, nothing due. Found and fixed: a stray 0 when a tool has no facts, the height label cut off on the bottom shelf, text wrapping under the red dot, rows lined up on the last line of a long name"
+    },
+    "state-machine": {
+      "status": "done",
+      "at": "2026-12-17T16:04:38.174Z",
+      "evidence": "states/index.html shows the real page in 15 states: 4 of search, 6 of a tool, 4 of lending, 1 empty day. Dropped loading and error, the page has no request. Stepped through all 15 by keyboard, each showed its own data. Typed a number and Enter, a wrong member and Enter, the right one and Enter: the wrong number stays in its field, and after a loan the cursor is back on the tool number"
+    },
+    "fix-layout-shift": {
+      "status": "done",
+      "at": "2026-12-17T16:06:41.854Z",
+      "evidence": "Slow 4G, cold cache. Today's list was painted empty and then pushed down by the search line: 0.0448 at 1440. It now appears once it is filled: 0.0022 at 390, 0.0000 at 1440"
+    },
+    "viewport-audit": {
+      "status": "done",
+      "at": "2026-12-17T16:06:41.951Z",
+      "evidence": "Jakub's sweep at 16 widths from 320 to 1920, on a normal slip, the longest slip and 76 matches: holds at every width"
+    },
+    "mobile-native": {
+      "status": "done",
+      "at": "2026-12-17T16:06:42.100Z",
+      "evidence": "Emulated phone, 390: field text 16px so no zoom, number keypad for the member number, rows and controls 44px or more, safe areas kept, hover only with a mouse. Found and fixed: after Enter the member field took focus and the keyboard covered the shelf number, so under a thumb the field now lets go. Not checked on a real phone"
+    },
+    "interface-review": {
+      "status": "done",
+      "at": "2026-12-17T16:06:42.248Z",
+      "evidence": "Read against DESIGN.md and the v1 frames. One amber per slip, none in repair. One 96px figure. Red only as the dot. drift finds no raw value outside DESIGN.md. The 15 states stepped through again after the last change"
+    },
+    "better-accessibility": {
+      "status": "done",
+      "at": "2026-12-17T16:06:42.396Z",
+      "evidence": "Accessibility tree read at 390: the table keeps rows and headings, the drawing has a name, a change is announced. Lowest contrast 5.47 to 1. Focus goes field, member, button, and stays in the wrong field with its error tied to it. Forced colours keep every state, as words. Wide text spacing does not scroll sideways. Not checked with a real screen reader"
+    },
+    "learn-taste": {
+      "status": "done",
+      "at": "2026-12-17T16:06:50.942Z",
+      "evidence": "No new rule. The one thing said, that the shelf number is the page, is already in DESIGN.md as what the figure is for. No comments, no hand edits, no correction. The field style came from me, so it is in DESIGN.md as part of the approved frame and not a rule of taste"
+    },
+    "library": {
+      "status": "done",
+      "at": "2026-12-17T16:08:23.081Z",
+      "evidence": "title-block v3 in the library, said: \"Yes. Keep it with the taste.\""
+    }
+  },
+  "loaded": [],
+  "used": {
+    "create-design-md": [
+      "2026-12-17T16:00:46.639Z"
+    ],
+    "build-design": [
+      "2026-12-17T16:02:20.487Z"
+    ],
+    "break-ui": [
+      "2026-12-17T16:02:50.209Z"
+    ],
+    "state-machine": [
+      "2026-12-17T16:03:36.040Z"
+    ],
+    "fix-layout-shift": [
+      "2026-12-17T16:04:38.223Z"
+    ],
+    "viewport-audit": [
+      "2026-12-17T16:06:41.902Z"
+    ],
+    "mobile-native": [
+      "2026-12-17T16:06:42.051Z"
+    ],
+    "interface-review": [
+      "2026-12-17T16:06:42.200Z"
+    ],
+    "better-accessibility": [
+      "2026-12-17T16:06:42.346Z"
+    ],
+    "learn-taste": [
+      "2026-12-17T16:06:46.314Z"
+    ]
+  },
+  "gates": {
+    "G0": {
+      "state": "passed",
+      "opened": "2026-12-17T15:56:35.166Z",
+      "pick": "library taste title-block v3",
+      "said": "Start from title-block. Same shelf, different shop.",
+      "by": "script (dry run)",
+      "at": "2026-12-17T15:56:35.263Z"
+    },
+    "G1": {
+      "state": "not needed",
+      "pick": "the taste was picked at G0 from the library",
+      "at": "2026-12-17T15:56:35.265Z"
+    },
+    "G2": {
+      "state": "passed",
+      "opened": "2026-12-17T16:00:46.491Z",
+      "pick": "the system on v1",
+      "said": "Yes. The shelf number is the page. Build it.",
+      "by": "script (dry run)",
+      "at": "2026-12-17T16:00:46.538Z"
+    },
+    "G3": {
+      "state": "passed",
+      "opened": "2026-12-17T16:06:51.037Z",
+      "pick": "rules 1",
+      "said": "Yes. Keep it with the taste.",
+      "by": "script (dry run)",
+      "at": "2026-12-17T16:07:00.261Z"
+    },
+    "G4": {
+      "state": "open",
+      "opened": "2026-12-17T16:08:23.127Z"
+    }
+  },
+  "refs": [],
+  "canvases": {
+    "title-block": {
+      "refs": [],
+      "checks": [
+        {
+          "file": "taste/title-block/v3.html",
+          "version": 3,
+          "ok": true,
+          "at": "2026-12-17T16:08:22.984Z",
+          "sha": "41403fbec54de2b422c651ab44ea5a25702a7e296f37332428aae408c41aa5f5"
+        }
+      ],
+      "fails": 0,
+      "library": {
+        "slug": "title-block",
+        "feel": "a printed title block: black rules on white, 14px everywhere, one number that shouts",
+        "version": 3,
+        "usedIn": [
+          {
+            "project": "slipway",
+            "at": "2026-12-17T15:55:59.030Z"
+          },
+          {
+            "project": "shelfmark",
+            "at": "2026-12-17T15:56:35.263Z"
+          }
+        ]
+      }
+    }
+  },
+  "taste": {
+    "slug": "title-block",
+    "version": 3,
+    "from": "library"
+  },
+  "direction": null,
+  "pages": [
+    {
+      "name": "v1",
+      "link": "https://app.paper.design/file/01MA2BH2VZHE55KBF5DKA1GB7V/Pa2",
+      "comments": [],
+      "system": "The approved values as they are. One new piece, the field: a button's black rule and offset, 16px text, the error as a red dot and a sentence",
+      "sets": {},
+      "at": "2026-12-17T16:00:46.442Z"
+    }
+  ],
+  "language": {},
+  "lock": null,
+  "drift": {
+    "paths": [
+      "index.html",
+      "counter.css",
+      "counter.js"
+    ],
+    "alien": [],
+    "at": "2026-12-17T16:06:41.807Z"
+  },
+  "blocks": 0,
+  "rules": [
+    {
+      "id": 1,
+      "text": "On a phone, the keyboard never covers the answer. After Enter, the field lets go.",
+      "why": "The keyboard hid the shelf number, the one thing a volunteer in the racks needs",
+      "inferred": false,
+      "from": "Yes, one. On a phone the keyboard must never sit on top of the answer.",
+      "to": "taste",
+      "section": "General",
+      "state": "approved",
+      "sets": {}
+    }
+  ],
+  "decisions": [],
+  "evidence": [
+    {
+      "skill": "create-design-md",
+      "text": "DESIGN.md: lint 0 errors, 1 warning (no color called primary, on purpose). The export carries every group. New against Slipway: the field style and the 32px control",
+      "at": "2026-12-17T16:00:49.310Z"
+    },
+    {
+      "skill": "build-design",
+      "text": "Built from the v1 frames at 1440 and 390, compared side by side by screenshot. The line is the ink bar: a colour that does not fit now leaves whole instead of as a sliver",
+      "at": "2026-12-17T16:02:50.160Z"
+    },
+    {
+      "skill": "break-ui",
+      "text": "Worst data at 320, 390, 900 and 1440: 93-character name, 31-letter word, no parts, no notes, no reason for a repair, 140 days late, 76 tools with one name, markup typed as a search, nothing due. Found and fixed: a stray 0 when a tool has no facts, the height label cut off on the bottom shelf, text wrapping under the red dot, rows lined up on the last line of a long name",
+      "at": "2026-12-17T16:03:35.990Z"
+    },
+    {
+      "skill": "state-machine",
+      "text": "states/index.html shows the real page in 15 states: 4 of search, 6 of a tool, 4 of lending, 1 empty day. Dropped loading and error, the page has no request. Stepped through all 15 by keyboard, each showed its own data. Typed a number and Enter, a wrong member and Enter, the right one and Enter: the wrong number stays in its field, and after a loan the cursor is back on the tool number",
+      "at": "2026-12-17T16:04:38.173Z"
+    },
+    {
+      "skill": "fix-layout-shift",
+      "text": "Slow 4G, cold cache. Today's list was painted empty and then pushed down by the search line: 0.0448 at 1440. It now appears once it is filled: 0.0022 at 390, 0.0000 at 1440",
+      "at": "2026-12-17T16:06:41.854Z"
+    },
+    {
+      "skill": "viewport-audit",
+      "text": "Jakub's sweep at 16 widths from 320 to 1920, on a normal slip, the longest slip and 76 matches: holds at every width",
+      "at": "2026-12-17T16:06:41.950Z"
+    },
+    {
+      "skill": "mobile-native",
+      "text": "Emulated phone, 390: field text 16px so no zoom, number keypad for the member number, rows and controls 44px or more, safe areas kept, hover only with a mouse. Found and fixed: after Enter the member field took focus and the keyboard covered the shelf number, so under a thumb the field now lets go. Not checked on a real phone",
+      "at": "2026-12-17T16:06:42.099Z"
+    },
+    {
+      "skill": "interface-review",
+      "text": "Read against DESIGN.md and the v1 frames. One amber per slip, none in repair. One 96px figure. Red only as the dot. drift finds no raw value outside DESIGN.md. The 15 states stepped through again after the last change",
+      "at": "2026-12-17T16:06:42.248Z"
+    },
+    {
+      "skill": "better-accessibility",
+      "text": "Accessibility tree read at 390: the table keeps rows and headings, the drawing has a name, a change is announced. Lowest contrast 5.47 to 1. Focus goes field, member, button, and stays in the wrong field with its error tied to it. Forced colours keep every state, as words. Wide text spacing does not scroll sideways. Not checked with a real screen reader",
+      "at": "2026-12-17T16:06:42.396Z"
+    },
+    {
+      "skill": "learn-taste",
+      "text": "No new rule. The one thing said, that the shelf number is the page, is already in DESIGN.md as what the figure is for. No comments, no hand edits, no correction. The field style came from me, so it is in DESIGN.md as part of the approved frame and not a rule of taste",
+      "at": "2026-12-17T16:06:50.942Z"
+    }
+  ],
+  "stop": null,
+  "offer": "taken",
+  "offerAt": "2026-12-17T15:56:35.166Z",
+  "rulesBefore": "",
+  "saveOwed": true
+}

@@ -1,0 +1,40 @@
+:root { --water: #e6f1f4; --card: #ffffff; --ink: #0c2d3a; --ink-soft: #4b6570; --edge: #c3d9df; --deep: #0b6278; --float: #ffcf33; --radius: 12px; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { padding: 24px max(16px, env(safe-area-inset-right)) max(32px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)); color: var(--ink); background: var(--water); font: 400 16px/24px "Instrument Sans", system-ui, sans-serif; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; font-variant-numeric: tabular-nums; }
+main { display: grid; gap: 24px; max-width: 1280px; margin: 0 auto; } main[hidden] { display: none; }
+h1 { font-size: 32px; line-height: 40px; font-weight: 600; text-wrap: balance; } header, footer { padding: 0 4px; } header p, footer { color: var(--ink-soft); } header p { margin-top: 4px; }
+
+/* Seen from the shallow end: lanes are columns (--r wide), hours run down (--h high). */
+.pool { --x0: 60px; --y0: 44px; --h: 40px; --r: calc((100cqw - 70px) / 6); position: relative; background: var(--card); border: 1px solid var(--edge); border-radius: var(--radius); }
+main { container-type: inline-size; }
+.pool ul { list-style: none; position: relative; height: calc(var(--y0) + 15 * var(--h) + 12px); }
+.pool li, .now, .now::before, .axis span { position: absolute; }
+.pool li { left: calc(var(--x0) + var(--lane) * var(--r) + 1px); top: calc(var(--y0) + var(--from) * var(--h) + 1px); width: calc(var(--lanes) * var(--r) - 2px); height: calc(var(--hours) * var(--h) - 2px); padding: 8px 10px; overflow: hidden; border: 1px solid var(--edge); border-radius: var(--radius); background: var(--water); }
+.pool b { display: block; font-size: 14px; line-height: 20px; font-weight: 600; } .pool li span { color: var(--ink-soft); }
+.pool li span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.pool .swim { color: var(--card); background: var(--deep); border-color: var(--deep); } .pool .swim span { color: inherit; }
+.pool .shut { background: var(--card); border: 1px dashed var(--ink-soft); }
+.pool .past { color: var(--ink-soft); background: var(--card); border: 1px solid var(--edge); } .pool .past span { color: inherit; }
+/* A session that is on now keeps its words clear of the line. */
+.pool .after { padding-top: calc(var(--gone) * var(--h) + 5px); } .pool .before { padding-top: 4px; }
+/* One hour has no free side, so there the line passes behind the words. */
+.pool .short:is(.after, .before) { padding-top: 8px; } .pool .short:is(.after, .before) b { position: relative; z-index: 1; display: inline; padding: 2px 4px 2px 0; background: inherit; }
+.axis .lane { left: calc(var(--x0) + var(--i) * var(--r)); top: 12px; width: var(--r); text-align: center; } .axis .lane i { display: none; }
+.axis .hour { left: 12px; top: calc(var(--y0) + var(--i) * var(--h)); color: var(--ink-soft); }
+.now { left: 6px; top: calc(var(--y0) + var(--at) * var(--h) - 12px); padding: 2px 8px; font-size: 14px; line-height: 20px; font-weight: 600; white-space: nowrap; background: var(--float); border-radius: 999px; } .now span { display: none; }
+.now::before { content: ""; left: 100%; top: 10px; width: calc(100cqw - 70px); height: 4px; background: var(--float); border-radius: 0 999px 999px 0; }
+
+/* Seen from the side: lanes are rows, hours run across. One hour must hold the word "cleaning". */
+@media (min-width: 1290px) {
+  body { padding: 48px 40px; } main { gap: 32px; }
+  .pool { --x0: 90px; --y0: 44px; --h: calc((100cqw - 110px) / 15); --r: 80px; }
+  .pool ul { height: calc(var(--y0) + 6 * var(--r) + 32px); }
+  .pool li { left: calc(var(--x0) + var(--from) * var(--h) + 2px); top: calc(var(--y0) + var(--lane) * var(--r) + 2px); width: calc(var(--hours) * var(--h) - 4px); height: calc(var(--lanes) * var(--r) - 4px); padding: 12px 16px; }
+  .pool b { font-size: 18px; line-height: 24px; } .pool li span { position: static; width: auto; height: auto; clip-path: none; } .pool li .sr { display: none; }
+  .pool .short { padding: 8px 4px 8px 6px; } .pool .short b { font-size: 14px; line-height: 20px; } .pool .short span { display: none; }
+  .pool .after { padding: 12px 6px 12px calc(var(--gone) * var(--h) + 10px); } .pool .before { padding: 12px calc((var(--hours) - var(--gone)) * var(--h) + 10px) 12px 12px; } .pool .short:is(.after, .before) { padding: 8px 4px 8px 6px; } .pool .short:is(.after, .before) b { display: block; padding: 0; }
+  .axis .lane { left: 20px; top: calc(var(--y0) + var(--i) * var(--r) + 28px); width: auto; } .axis .lane i { display: inline; font-style: normal; }
+  .axis .hour { left: calc(var(--x0) + var(--i) * var(--h) + 8px); top: 12px; }
+  .now { left: calc(var(--x0) + var(--at) * var(--h)); top: 12px; padding: 2px 10px; transform: translateX(-50%); } .now span { display: inline; }
+  .now::before { left: calc(50% - 2px); top: 100%; width: 4px; height: calc(6 * var(--r) + 16px); border-radius: 0 0 999px 999px; }
+}

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taste · northgate</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap">
+<style>
+  :root { --canvas: #d7dfe1; --canvas-ink: #4b6570; }
+  :root {
+    --taste-ground: #e6f1f4;
+    --taste-card: #ffffff;
+    --taste-ink: #0c2d3a;
+    --taste-ink-soft: #4b6570;
+    --taste-line: #c3d9df;
+    --taste-accent: #0b6278;
+    --taste-now: #ffcf33;
+    --taste-sans: "Instrument Sans", system-ui, sans-serif;
+    --taste-radius: 12px;
+  }
+</style>
+<script src="canvas.js"></script>
+</head>
+<body>
+<!--
+TASTE · northgate
+Source:   the product itself: index.html and baths.css, read from the files · captured 2026-12-17
+Feels:    a swimming pool sign; pale water, white tiles, one yellow float that says now
+Rules:    - Page #e6f1f4, and everything you read sits on white with a 1px #c3d9df edge, no shadow
+          - Text is Instrument Sans at 400 and 600 only: 32/40 for the title, 18/24 for names, 16/24 for the rest
+          - Corners are 12px on a card and full on the now pill, and there are no other radii
+          - Yellow #ffcf33 means now. It never marks a button, a warning or a favourite, so 1 meaning only
+          - Teal #0b6278 marks a lane swim, the 1 session most people come for
+Swaps:    none
+Avoid:    shadows, gradients, waves and water pictures, a second yellow, weights above 600
+-->
+
+<template id="palette" data-name="Palette · water, tile and one float" data-w="640">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font: 14px/20px var(--taste-sans); }
+    .wrap { padding: 28px; }
+    .strip { display: flex; height: 112px; border-radius: var(--taste-radius); overflow: hidden; border: 1px solid var(--taste-line); }
+    .keys { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px 16px; margin-top: 24px; }
+    .keys i { display: block; width: 24px; height: 12px; margin-bottom: 8px; border-radius: 999px; outline: 1px solid var(--taste-line); }
+    b { font-weight: 600; } .role { color: var(--taste-ink-soft); }
+  </style>
+  <div class="wrap">
+    <div class="strip"><div style="flex:60;background:#e6f1f4"></div><div style="flex:30;background:#ffffff"></div><div style="flex:3;background:#0c2d3a"></div><div style="flex:2;background:#4b6570"></div><div style="flex:2;background:#c3d9df"></div><div style="flex:2;background:#0b6278"></div><div style="flex:1;background:#ffcf33"></div></div>
+    <div class="keys">
+      <div><i style="background:#e6f1f4"></i><b>#e6f1f4</b><div class="role">water, the page</div></div>
+      <div><i style="background:#ffffff"></i><b>#ffffff</b><div class="role">card</div></div>
+      <div><i style="background:#0c2d3a"></i><b>#0c2d3a</b><div class="role">ink</div></div>
+      <div><i style="background:#4b6570"></i><b>#4b6570</b><div class="role">second line</div></div>
+      <div><i style="background:#c3d9df"></i><b>#c3d9df</b><div class="role">edge</div></div>
+      <div><i style="background:#0b6278"></i><b>#0b6278</b><div class="role">lane swim</div></div>
+      <div><i style="background:#ffcf33"></i><b>#ffcf33</b><div class="role">now</div></div>
+    </div>
+  </div>
+</template>
+
+<template id="fonts" data-name="Fonts · one sans, two weights" data-w="560">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font: 16px/24px var(--taste-sans); }
+    .wrap { padding: 28px; } .aa { font: 600 112px/96px var(--taste-sans); } p { margin: 16px 0 0; } .soft { color: var(--taste-ink-soft); }
+    div > div { display: flex; justify-content: space-between; gap: 16px; padding: 8px 0; border-top: 1px solid var(--taste-line); } div > div:first-of-type { margin-top: 20px; }
+  </style>
+  <div class="wrap"><span class="aa">Aa</span><p>ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz 0123456789</p>
+    <div style="font-weight:600"><span>Family splash</span><span>600, names and the title</span></div><div><span>Lanes 3 and 4</span><span class="soft">400, everything else</span></div>
+    <p class="soft">Instrument Sans, free, so no swap</p></div>
+</template>
+
+<template id="type-scale" data-name="Type scale · title to label" data-w="640">
+  <style>
+    :host { display: block; background: var(--taste-card); color: var(--taste-ink); font: 16px/24px var(--taste-sans); }
+    div { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; padding: 14px 28px; border-bottom: 1px solid var(--taste-line); } div:last-child { border: 0; } small { font-size: 14px; line-height: 20px; color: var(--taste-ink-soft); }
+  </style>
+  <div><span style="font:600 32px/40px var(--taste-sans)">This week in the gym</span><small>title · 600 · 32/40 · 0</small></div>
+  <div><span style="font:600 18px/24px var(--taste-sans)">Circuit training</span><small>heading · 600 · 18/24 · 0</small></div>
+  <div><span>Studio 2, bring a towel</span><small>body · 400 · 16/24 · 0</small></div>
+  <div><span style="font:600 14px/20px var(--taste-sans)">Soon</span><small>label · 600 · 14/20 · 0</small></div>
+</template>
+
+<template id="signature" data-name="Signature · white tiles on water, one float" data-w="720">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font: 16px/24px var(--taste-sans); }
+    .wrap { display: grid; gap: 12px; padding: 32px; } section { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 16px 20px; background: var(--taste-card); border: 1px solid var(--taste-line); border-radius: var(--taste-radius); }
+    h2, p { margin: 0; } h2 { font: 600 18px/24px var(--taste-sans); } p { color: var(--taste-ink-soft); } .swim { color: var(--taste-accent); } b { padding: 2px 10px; font: 600 14px/20px var(--taste-sans); background: var(--taste-now); border-radius: 999px; }
+  </style>
+  <div class="wrap"><section><div><h2>Early yoga</h2><p>Studio 1, 06:30 to 07:15</p></div></section><section><div><h2 class="swim">Open water practice</h2><p>Deep end, 07:15 to 08:30</p></div><b>Now</b></section><section><div><h2>Spin</h2><p>Studio 2, 08:30 to 09:15</p></div></section></div>
+</template>
+
+<template id="now-pill" data-name="Label · the float, and its absence" data-w="360">
+  <style>:host { display: block; background: var(--taste-card); color: var(--taste-ink); font: 16px/24px var(--taste-sans); } .wrap { display: grid; grid-template-columns: 1fr auto; gap: 12px; padding: 24px; } b { padding: 2px 10px; font: 600 14px/20px var(--taste-sans); background: var(--taste-now); border-radius: 999px; }</style>
+  <div class="wrap"><span>Sauna, until 11:00</span><b>Now</b><span>Steam room, from 11:00</span><span></span></div>
+</template>
+
+<template id="application" data-name="Application · a locker, kept to the same rules" data-w="440">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font: 16px/24px var(--taste-sans); } .wrap { padding: 32px; } section { padding: 20px; background: var(--taste-card); border: 1px solid var(--taste-line); border-radius: var(--taste-radius); }
+    h2, p { margin: 0; } h2 { font: 600 32px/40px var(--taste-sans); } p { color: var(--taste-ink-soft); } div > div { display: flex; justify-content: space-between; margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--taste-line); } b { padding: 2px 10px; font: 600 14px/20px var(--taste-sans); background: var(--taste-now); border-radius: 999px; }
+  </style>
+  <div class="wrap"><section><h2>Locker 214</h2><p>Second row, by the showers</p><div><span>Yours until 09:10</span><b>Now</b></div></section></div>
+</template>
+</body>
+</html>

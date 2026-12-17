@@ -1,0 +1,397 @@
+{
+  "version": 2,
+  "title": "Northgate Baths, the board at the door",
+  "route": "redesign",
+  "started": "2026-12-17T16:09:10.160Z",
+  "dryRun": "two dry runs on fictional PRDs",
+  "signals": {
+    "phone": {
+      "on": true,
+      "why": "the board is on people's phones too"
+    },
+    "undecided": {
+      "on": false,
+      "why": "not in the job"
+    },
+    "options": {
+      "on": false,
+      "why": "not in the job"
+    },
+    "how-built": {
+      "on": false,
+      "why": "not in the job"
+    },
+    "unnamed-motion": {
+      "on": false,
+      "why": "not in the job"
+    },
+    "moves": {
+      "on": false,
+      "why": "not in the job"
+    },
+    "finger": {
+      "on": false,
+      "why": "not in the job"
+    },
+    "together": {
+      "on": false,
+      "why": "not in the job"
+    },
+    "opens": {
+      "on": false,
+      "why": "not in the job"
+    },
+    "stutters": {
+      "on": false,
+      "why": "not in the job"
+    },
+    "gap": {
+      "on": false,
+      "why": "not in the job"
+    },
+    "states": {
+      "on": false,
+      "why": "not in the job"
+    },
+    "scenarios": {
+      "on": false,
+      "why": "not in the job"
+    },
+    "a11y": {
+      "on": false,
+      "why": "not in the job"
+    },
+    "faux-ui": {
+      "on": false,
+      "why": "not in the job"
+    },
+    "public-page": {
+      "on": false,
+      "why": "not in the job"
+    },
+    "sonner": {
+      "on": false,
+      "why": "read from the repo"
+    }
+  },
+  "steps": {
+    "create-design-md:record": {
+      "status": "done",
+      "at": "2026-12-17T16:09:53.464Z",
+      "evidence": "Recorded what ships today, read from baths.css: 7 colours, one family, 4 text styles, 2 radii. Lint 0 errors. Nothing changed"
+    },
+    "extract-taste:record": {
+      "status": "done",
+      "at": "2026-12-17T16:10:35.954Z",
+      "evidence": "The product is its own source. Values read from baths.css, 6 pieces, check passes"
+    },
+    "lock": {
+      "status": "done",
+      "at": "2026-12-17T16:10:36.049Z",
+      "evidence": "7 colors, 1 fonts, 0 icon sets"
+    },
+    "Mobbin": {
+      "status": "done",
+      "at": "2026-12-17T16:10:57.278Z",
+      "evidence": "One search, 5 screens seen, 2 kept. Layout only, the lock is on"
+    },
+    "ui-research": {
+      "status": "done",
+      "at": "2026-12-17T16:10:57.421Z",
+      "evidence": "Recommendation: lanes as rows, hours across, one line for now, and the answer in words above it. Documented: FullCalendar draws now as a line with its own header mark. WAI's tables tutorial gives a table with two headers a scope on each, so the same data stays a real table for a screen reader. Seen: Fresha and Square put the name and hours in the block"
+    },
+    "Paper": {
+      "status": "done",
+      "at": "2026-12-17T16:14:01.046Z",
+      "evidence": "https://app.paper.design/file/01MA2CCXW2EPNRWZVBZY2YAP85/Pa2"
+    },
+    "create-design-md": {
+      "status": "done",
+      "at": "2026-12-17T16:14:02.699Z",
+      "evidence": "Layout and Components rewritten from v1. Frontmatter untouched, so all tokens are the ones that were locked. Lint 0 errors"
+    },
+    "library": {
+      "status": "done",
+      "at": "2026-12-17T16:14:33.720Z",
+      "evidence": "not saved: \"No. This one is ours, keep it here.\""
+    },
+    "build-design": {
+      "status": "done",
+      "at": "2026-12-17T16:14:33.866Z",
+      "evidence": "Built from v1 at 1440 and 390, compared side by side by screenshot. The old page is kept in before/"
+    },
+    "break-ui": {
+      "status": "done",
+      "at": "2026-12-17T16:15:14.957Z",
+      "evidence": "Eight times of day on the demo data: 06:10, 07:40, 08:40, 11:30, 12:30, 20:40, 22:10 and a time that is not a time. Found and fixed: the now line ran through the words of a one-hour session, an hour label sat under the now pill"
+    },
+    "fix-layout-shift": {
+      "status": "done",
+      "at": "2026-12-17T16:15:15.055Z",
+      "evidence": "Slow 4G, cold cache: 0.0000 at 390 and 1440. The page shows once it is filled"
+    },
+    "viewport-audit": {
+      "status": "done",
+      "at": "2026-12-17T16:15:15.155Z",
+      "evidence": "Jakub's sweep at 13 widths from 320 to 1920, at 07:40, 12:30 and 20:40: holds. By eye: cleaning was cut at 1180, so the pool turns at 1290 now"
+    },
+    "mobile-native": {
+      "status": "done",
+      "at": "2026-12-17T16:15:15.256Z",
+      "evidence": "Emulated phone: safe areas kept, text does not zoom on rotate, nothing to press. Not checked on a real phone"
+    },
+    "interface-review": {
+      "status": "done",
+      "at": "2026-12-17T16:15:15.354Z",
+      "evidence": "Read against DESIGN.md and the old page in before/. Every fact on the old page is still there: 9 sessions, their lanes and hours. Yellow still means only now. A screen reader gets a sentence and a list of 9. Lowest contrast 5.38 to 1"
+    },
+    "learn-taste": {
+      "status": "done",
+      "at": "2026-12-17T16:15:18.861Z",
+      "evidence": "No new rule. The one comment, lanes as rows and one line for now, is in DESIGN.md as the layout"
+    }
+  },
+  "loaded": [],
+  "used": {
+    "create-design-md": [
+      "2026-12-17T16:09:10.281Z",
+      "2026-12-17T16:14:01.253Z"
+    ],
+    "extract-taste": [
+      "2026-12-17T16:09:53.511Z"
+    ],
+    "ui-research": [
+      "2026-12-17T16:10:57.325Z"
+    ],
+    "build-design": [
+      "2026-12-17T16:14:33.816Z"
+    ],
+    "break-ui": [
+      "2026-12-17T16:15:14.909Z"
+    ],
+    "fix-layout-shift": [
+      "2026-12-17T16:15:15.006Z"
+    ],
+    "viewport-audit": [
+      "2026-12-17T16:15:15.107Z"
+    ],
+    "mobile-native": [
+      "2026-12-17T16:15:15.207Z"
+    ],
+    "interface-review": [
+      "2026-12-17T16:15:15.305Z"
+    ],
+    "learn-taste": [
+      "2026-12-17T16:15:18.812Z"
+    ]
+  },
+  "gates": {
+    "G0": {
+      "state": "passed",
+      "opened": "2026-12-17T16:10:57.515Z",
+      "pick": "r1, r3",
+      "said": "One and three. Lanes as rows, and one line for now.",
+      "by": "script (dry run)",
+      "at": "2026-12-17T16:11:17.919Z",
+      "picks": [
+        "r1",
+        "r3"
+      ]
+    },
+    "G2": {
+      "state": "passed",
+      "opened": "2026-12-17T16:14:01.105Z",
+      "pick": "the system on v1",
+      "said": "Yes. That is our pool. Build it.",
+      "by": "script (dry run)",
+      "at": "2026-12-17T16:14:01.153Z"
+    },
+    "G3": {
+      "state": "passed",
+      "opened": "2026-12-17T16:15:26.465Z",
+      "pick": "no rules",
+      "said": "Nothing to add.",
+      "by": "script (dry run)",
+      "at": "2026-12-17T16:15:26.512Z"
+    },
+    "G4": {
+      "state": "open",
+      "opened": "2026-12-17T16:15:26.559Z"
+    }
+  },
+  "refs": [
+    {
+      "id": "r1",
+      "title": "Fresha, scheduled shifts",
+      "url": "https://mobbin.com/screens/8e09d54c-693e-4aeb-b7e7-15a9aaa29a08",
+      "why": "One row per person, and a holiday is one block across every row. The noon closing can be that block",
+      "picked": true
+    },
+    {
+      "id": "r2",
+      "title": "Square, scheduling",
+      "url": "https://mobbin.com/screens/66ea4b9b-7284-4f6a-bc5f-cb0860a34724",
+      "why": "Name and hours inside each block, so the grid needs no legend",
+      "picked": false
+    },
+    {
+      "id": "r3",
+      "title": "FullCalendar, now indicator",
+      "url": "https://v7.fullcalendar.io/now-indicator.md",
+      "why": "Now is a line across the rows with a mark in the header, not a label on each block",
+      "picked": true
+    }
+  ],
+  "canvases": {
+    "northgate": {
+      "refs": [],
+      "checks": [
+        {
+          "file": "taste/northgate/index.html",
+          "version": 1,
+          "ok": true,
+          "at": "2026-12-17T16:10:29.937Z",
+          "sha": "ac1d8eb92147e565654bf74f2f1b6ed375b69fd7958f1edf2cd66213d6525c06"
+        }
+      ],
+      "fails": 0
+    }
+  },
+  "taste": {
+    "slug": "northgate",
+    "version": 1,
+    "from": "the product itself"
+  },
+  "direction": null,
+  "pages": [
+    {
+      "name": "v1",
+      "link": "https://app.paper.design/file/01MA2CCXW2EPNRWZVBZY2YAP85/Pa2",
+      "comments": [],
+      "system": "Same 7 colours, same face, same 4 text styles, same corners. New pieces made of them: the pool, the now line, three looks for a session",
+      "sets": {},
+      "at": "2026-12-17T16:14:01.043Z"
+    }
+  ],
+  "language": {},
+  "lock": {
+    "files": [
+      "DESIGN.md",
+      "baths.css"
+    ],
+    "colors": [
+      "#e6f1f4ff",
+      "#ffffffff",
+      "#0c2d3aff",
+      "#4b6570ff",
+      "#c3d9dfff",
+      "#0b6278ff",
+      "#ffcf33ff"
+    ],
+    "fonts": [
+      "instrument sans"
+    ],
+    "icons": [],
+    "at": "2026-12-17T16:10:36.048Z"
+  },
+  "drift": {
+    "paths": [
+      "index.html",
+      "baths.css",
+      "baths.js"
+    ],
+    "alien": [],
+    "at": "2026-12-17T16:15:26.607Z"
+  },
+  "blocks": 0,
+  "rules": [],
+  "decisions": [
+    {
+      "what": "Token lock is on",
+      "why": "The route is Redesign: references may change layout, density, hierarchy and motion only",
+      "undo": "Harshit can allow a value with `resume --allow`",
+      "at": "2026-12-17T16:09:10.186Z"
+    },
+    {
+      "what": "Went on after a stop: token lock: color #000000ff in try.css; color #ffb700ff in try.css; font archivo in try.css",
+      "why": "script (dry run): \"Take it out. Our colours and our typeface stay.\"",
+      "undo": "Stop again with `stop`",
+      "at": "2026-12-17T16:10:57.041Z"
+    }
+  ],
+  "evidence": [
+    {
+      "skill": "create-design-md",
+      "text": "Recorded what ships today, read from baths.css: 7 colours, one family, 4 text styles, 2 radii. Lint 0 errors. Nothing changed",
+      "at": "2026-12-17T16:09:53.463Z"
+    },
+    {
+      "skill": "extract-taste",
+      "text": "The product is its own source. Values read from baths.css, 6 pieces, check passes",
+      "at": "2026-12-17T16:10:35.953Z"
+    },
+    {
+      "skill": "Mobbin",
+      "text": "One search, 5 screens seen, 2 kept. Layout only, the lock is on",
+      "at": "2026-12-17T16:10:57.277Z"
+    },
+    {
+      "skill": "ui-research",
+      "text": "Recommendation: lanes as rows, hours across, one line for now, and the answer in words above it. Documented: FullCalendar draws now as a line with its own header mark. WAI's tables tutorial gives a table with two headers a scope on each, so the same data stays a real table for a screen reader. Seen: Fresha and Square put the name and hours in the block",
+      "at": "2026-12-17T16:10:57.421Z"
+    },
+    {
+      "skill": "create-design-md",
+      "text": "Layout and Components rewritten from v1. Frontmatter untouched, so all tokens are the ones that were locked. Lint 0 errors",
+      "at": "2026-12-17T16:14:02.699Z"
+    },
+    {
+      "skill": "build-design",
+      "text": "Built from v1 at 1440 and 390, compared side by side by screenshot. The old page is kept in before/",
+      "at": "2026-12-17T16:14:33.865Z"
+    },
+    {
+      "skill": "break-ui",
+      "text": "Eight times of day on the demo data: 06:10, 07:40, 08:40, 11:30, 12:30, 20:40, 22:10 and a time that is not a time. Found and fixed: the now line ran through the words of a one-hour session, an hour label sat under the now pill",
+      "at": "2026-12-17T16:15:14.957Z"
+    },
+    {
+      "skill": "fix-layout-shift",
+      "text": "Slow 4G, cold cache: 0.0000 at 390 and 1440. The page shows once it is filled",
+      "at": "2026-12-17T16:15:15.054Z"
+    },
+    {
+      "skill": "viewport-audit",
+      "text": "Jakub's sweep at 13 widths from 320 to 1920, at 07:40, 12:30 and 20:40: holds. By eye: cleaning was cut at 1180, so the pool turns at 1290 now",
+      "at": "2026-12-17T16:15:15.155Z"
+    },
+    {
+      "skill": "mobile-native",
+      "text": "Emulated phone: safe areas kept, text does not zoom on rotate, nothing to press. Not checked on a real phone",
+      "at": "2026-12-17T16:15:15.256Z"
+    },
+    {
+      "skill": "interface-review",
+      "text": "Read against DESIGN.md and the old page in before/. Every fact on the old page is still there: 9 sessions, their lanes and hours. Yellow still means only now. A screen reader gets a sentence and a list of 9. Lowest contrast 5.38 to 1",
+      "at": "2026-12-17T16:15:15.354Z"
+    },
+    {
+      "skill": "learn-taste",
+      "text": "No new rule. The one comment, lanes as rows and one line for now, is in DESIGN.md as the layout",
+      "at": "2026-12-17T16:15:18.860Z"
+    }
+  ],
+  "stop": null,
+  "rulesBefore": "",
+  "stops": [
+    {
+      "why": "token lock: color #000000ff in try.css; color #ffb700ff in try.css; font archivo in try.css",
+      "at": "2026-12-17T16:10:36.147Z",
+      "resumed": {
+        "said": "Take it out. Our colours and our typeface stay.",
+        "by": "script (dry run)",
+        "at": "2026-12-17T16:10:57.041Z"
+      }
+    }
+  ]
+}
