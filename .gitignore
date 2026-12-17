@@ -1,0 +1,5 @@
+.DS_Store
+node_modules/
+# A reference picture belongs to its author. It stays on the machine that extracted it.
+source.*
+.env*
