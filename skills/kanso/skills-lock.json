@@ -1,0 +1,272 @@
+{
+  "version": 1,
+  "sources": {
+    "emilkowalski/skills": "ea0f5d899893ac08b4ca2e6d7742366844f86882",
+    "jakubkrehel/skills": "f8457b0f6c786ae1342d20ecd85ef8e332d652a2",
+    "referodesign/refero_skill": "89174b88275f271584e65c6ee121252de818e5a8",
+    "benjitaylor/skills": "299140fafd08df55a9c234e610c3f64af3f45531",
+    "benjitaylor/agentation": "f27a3d8975e28f2e7b4e4e1759645a6db7c2397b"
+  },
+  "skills": {
+    "ui-research": {
+      "source": "emilkowalski/skills",
+      "path": "skills/ui-research/SKILL.md",
+      "title": "Researching UI",
+      "sha256": "43907292734144c68423d54d12ca460df6d5ed6c85a44ebc1bb77ce99bea2f55"
+    },
+    "explain-interface": {
+      "source": "jakubkrehel/skills",
+      "path": "skills/explain-interface/SKILL.md",
+      "title": "Explain interface",
+      "sha256": "30d06b8e984be57675376bfc6a59288a88449f6372e1959d7935adb04ffd66a1"
+    },
+    "refero-design": {
+      "source": "referodesign/refero_skill",
+      "path": "skills/refero-design/SKILL.md",
+      "title": "Refero Design",
+      "sha256": "fa3abc576b89e2ad20fa67fb41a23b548f3c0b6a3b6e6daf2288093e7188be10",
+      "onRequest": true
+    },
+    "animation-vocabulary": {
+      "source": "emilkowalski/skills",
+      "path": "skills/animation-vocabulary/SKILL.md",
+      "title": "Animation Vocabulary",
+      "sha256": "223da1a4a53b65ee3ef4d070ee733c807a00040c35708f3e0252fdf2f5cfad64"
+    },
+    "prototype": {
+      "source": "emilkowalski/skills",
+      "path": "skills/prototype/SKILL.md",
+      "title": "Prototyping Variants",
+      "sha256": "2b70c6a84f7dea0edee9be47987684437ebc7aa7d999c0b889b146318bd549b4"
+    },
+    "variant": {
+      "source": "jakubkrehel/skills",
+      "path": "skills/variant/SKILL.md",
+      "title": "Variants",
+      "sha256": "59a516a25557ac9c2028967ce6f87637debef6da0ac215ae10b6f6d56ddb9cce"
+    },
+    "stageshow": {
+      "source": "benjitaylor/skills",
+      "path": "stageshow/SKILL.md",
+      "title": "Stageshow",
+      "sha256": "e4df76406d63644d5051d79855c3f7931d48fdbe9aec15b3d5c12a2601aa2de6"
+    },
+    "pick-ui-library": {
+      "source": "emilkowalski/skills",
+      "path": "skills/pick-ui-library/SKILL.md",
+      "title": "Picking The Right Library",
+      "sha256": "6a563113a951c2b06a2c67065070abab88e5ddc75ee1b44b75dec525c31308fc"
+    },
+    "ask-sonner": {
+      "source": "emilkowalski/skills",
+      "path": "skills/ask-sonner/SKILL.md",
+      "title": "Working With Sonner",
+      "sha256": "3663d2c7c47eb51c324cc95e5e842a26d954b8cf646f373afabb6f87cb3abcfb"
+    },
+    "build-design": {
+      "source": "jakubkrehel/skills",
+      "path": "skills/build-design/SKILL.md",
+      "title": "Build design",
+      "sha256": "07f99a2c735de9bfd8cfae0fa52326188ca7e01a5069916c59cb8ce9c5a694dc"
+    },
+    "better-ui": {
+      "source": "jakubkrehel/skills",
+      "path": "skills/better-ui/SKILL.md",
+      "title": "UI polish",
+      "sha256": "6e1d613ee9f8fd03cbfb9eb321252855779e88cff2c941e18f84b31f35faaff1"
+    },
+    "better-typography": {
+      "source": "jakubkrehel/skills",
+      "path": "skills/better-typography/SKILL.md",
+      "title": "Typography",
+      "sha256": "b3ce4facc8a774baa5b456d1f1958e91bf4b12e489789ea4308a25dcdc9bf2b4"
+    },
+    "better-colors": {
+      "source": "jakubkrehel/skills",
+      "path": "skills/better-colors/SKILL.md",
+      "title": "Colors",
+      "sha256": "2cf6ea56e3dd6acae58f4d87c738ef1c636d37cc49e74544da5995f15c9f2889"
+    },
+    "better-layout": {
+      "source": "jakubkrehel/skills",
+      "path": "skills/better-layout/SKILL.md",
+      "title": "Layout",
+      "sha256": "1678ef28c62e5d915fc216f318d629ca48cc213be24e3adad0a56ce25625506e"
+    },
+    "better-writing": {
+      "source": "jakubkrehel/skills",
+      "path": "skills/better-writing/SKILL.md",
+      "title": "Writing",
+      "sha256": "1dee72c6b813789811fd17b635b0e9ee398babf33d5a1768c5a3964e86455af1"
+    },
+    "animate": {
+      "source": "emilkowalski/skills",
+      "path": "skills/animate/SKILL.md",
+      "title": "Building Animations",
+      "sha256": "939215f29270167564e16538112ab4c4a344427665afe4c8d30cbf5b1d7c5e79"
+    },
+    "choreograph": {
+      "source": "emilkowalski/skills",
+      "path": "skills/choreograph/SKILL.md",
+      "title": "Choreographing Motion",
+      "sha256": "3e59090b754b2782e4a12d1f592f972b631d2c7718934e9b5ae27bb3a0276072"
+    },
+    "gestures": {
+      "source": "emilkowalski/skills",
+      "path": "skills/gestures/SKILL.md",
+      "title": "Gesture-Driven UI",
+      "sha256": "7fc38441b4ee9b1cb23c19f57ea879c26c043a247d289979ac91368b1787a6ea"
+    },
+    "apple-design": {
+      "source": "emilkowalski/skills",
+      "path": "skills/apple-design/SKILL.md",
+      "title": "Apple Design",
+      "sha256": "9f2bcfe67110632119406acc2582a13a7c3d5e04f92cb71f6c67edac2bae7ed1"
+    },
+    "better-motion": {
+      "source": "jakubkrehel/skills",
+      "path": "skills/better-motion/SKILL.md",
+      "title": "Motion",
+      "sha256": "9a8057a10f43feea51acb720122d8c4100c922ede0a65fd8ed966c931a5e4c3c"
+    },
+    "break-ui": {
+      "source": "emilkowalski/skills",
+      "path": "skills/break-ui/SKILL.md",
+      "title": "Breaking UI",
+      "sha256": "350dec2a6b65dfa36d247e2d7091cb8a9fd121254b0a9a6f11f54c04f3de0683"
+    },
+    "break": {
+      "source": "jakubkrehel/skills",
+      "path": "skills/break/SKILL.md",
+      "title": "Break",
+      "sha256": "ea286368b3458b2b13080f41cfc215d90d42813038740ab9bec1d8addce38ec4"
+    },
+    "state-machine": {
+      "source": "jakubkrehel/skills",
+      "path": "skills/state-machine/SKILL.md",
+      "title": "State machine",
+      "sha256": "79adb1298e14a3d891b4ed0fc9ad8a857667b37986ed5c835f87e3dd60bf74ba"
+    },
+    "interrupt-ui": {
+      "source": "emilkowalski/skills",
+      "path": "skills/interrupt-ui/SKILL.md",
+      "title": "Interrupting UI",
+      "sha256": "b59edeb59f36e892500a279f3cc51f5b5ef4ed227ebfc3e63b223ac97eecc906"
+    },
+    "animation-performance": {
+      "source": "emilkowalski/skills",
+      "path": "skills/animation-performance/SKILL.md",
+      "title": "Animation Performance",
+      "sha256": "dbe7b3e2291ca5aeab851f846d5de8a10792e8f191f77c64e9b2c957c529fea0"
+    },
+    "review-animations": {
+      "source": "emilkowalski/skills",
+      "path": "skills/review-animations/SKILL.md",
+      "title": "Reviewing Animations",
+      "sha256": "1b883627bc5b1fc7ed0b37dd5277ca37195b678e0474429af91129a179235d2f"
+    },
+    "fix-layout-shift": {
+      "source": "emilkowalski/skills",
+      "path": "skills/fix-layout-shift/SKILL.md",
+      "title": "Fixing Layout Shift",
+      "sha256": "b94972d62d55869c9ca6c69bcc24f5f00f5d8bd21051f6f76fab54cf46c39d87"
+    },
+    "viewport-audit": {
+      "source": "jakubkrehel/skills",
+      "path": "skills/viewport-audit/SKILL.md",
+      "title": "Viewport audit",
+      "sha256": "b31ec987ca4869bad79f28c530e0b8666b52af213d235f2f6f8229d3fcbedb9e"
+    },
+    "mobile-native": {
+      "source": "emilkowalski/skills",
+      "path": "skills/mobile-native/SKILL.md",
+      "title": "Feeling Native On Mobile",
+      "sha256": "153a52f33f1dbe992404a05139616fb9e1c227fee4e81d5a0513780a5caf0331"
+    },
+    "better-interface": {
+      "source": "jakubkrehel/skills",
+      "path": "skills/better-interface/SKILL.md",
+      "title": "Interface",
+      "sha256": "a2a33cad3cd3d9192fcf959a83af09d933f468e166825d8b9ea99f05e6e27120"
+    },
+    "interface-review": {
+      "source": "jakubkrehel/skills",
+      "path": "skills/interface-review/SKILL.md",
+      "title": "Interface review",
+      "sha256": "51d38e6a44a6580db709d76c15ffe496539a6456c53318167f4198e43d42ed15"
+    },
+    "better-accessibility": {
+      "source": "jakubkrehel/skills",
+      "path": "skills/better-accessibility/SKILL.md",
+      "title": "Accessibility",
+      "sha256": "61e2d7a619c3f9dcc8377fff0b7a4052e96e9e1307b75af0343f6da6105a2602"
+    },
+    "agentation": {
+      "source": "benjitaylor/agentation",
+      "path": "skills/agentation/SKILL.md",
+      "title": "Agentation Setup",
+      "sha256": "09f4fee606d9f354b4e16eff5a83b3de1b5c35f89aa430c1e0976f214294f4c7",
+      "onRequest": true
+    },
+    "learn-taste": {
+      "source": "emilkowalski/skills",
+      "path": "skills/learn-taste/SKILL.md",
+      "title": "Learning Taste",
+      "sha256": "adb601981b0b5da94fddff3138d8d3b65ba704a3c6f4a7058ac7c63aab32f1fd"
+    },
+    "emil-design-eng": {
+      "source": "emilkowalski/skills",
+      "path": "skills/emil-design-eng/SKILL.md",
+      "title": "Design Engineering",
+      "sha256": "4227d85116f3aedbfaf59bead116ce21dbb7071d5134551ae8cca5dc2a52c6a8"
+    },
+    "ask-emil": {
+      "source": "emilkowalski/skills",
+      "path": "skills/ask-emil/SKILL.md",
+      "title": "Ask Emil",
+      "sha256": "ebdf5e00f2b9f2c22fab4838918479ccda16168f3974c0cf39e1e6f24fb7e062"
+    },
+    "remove-animations": {
+      "source": "emilkowalski/skills",
+      "path": "skills/remove-animations/SKILL.md",
+      "title": "Removing Animations",
+      "sha256": "92604ae1de1f390253b9ddf8287e761df2408d66b458cae3d7a1ecf7a6816792"
+    },
+    "improve-animations": {
+      "source": "emilkowalski/skills",
+      "path": "skills/improve-animations/SKILL.md",
+      "title": "Improving Animations",
+      "sha256": "d85710d9046371d32fe11f7694ddea7f28d3af92bccf50dd0bb13f11626befb4"
+    },
+    "find-animation-opportunities": {
+      "source": "emilkowalski/skills",
+      "path": "skills/find-animation-opportunities/SKILL.md",
+      "title": "Finding Animation Opportunities",
+      "sha256": "ad03701cf21e0400f6f207ba30e4deed5258a77fb5f649e41bded6efdcdad3d4"
+    },
+    "upskill": {
+      "source": "jakubkrehel/skills",
+      "path": "skills/upskill/SKILL.md",
+      "title": "Upskill",
+      "sha256": "1c55175901efdf863d55332aa45c72d93fc47104d09d32e285c5f3df21760b39"
+    },
+    "afk": {
+      "source": "jakubkrehel/skills",
+      "path": "skills/afk/SKILL.md",
+      "title": "AFK",
+      "sha256": "6b63cd7d5ca695a5edbbce9b829e6bef77fc0c71b0d6c855b92a53763cdc6c53"
+    },
+    "animate-expo": {
+      "source": "emilkowalski/skills",
+      "path": "skills/animate-expo/SKILL.md",
+      "title": "Building Animations in Expo",
+      "sha256": "3abfc71f1594215e65bee5affae5838869e2bd466c9ecf605e06771ba308c1d7"
+    },
+    "write-swift": {
+      "source": "emilkowalski/skills",
+      "path": "skills/write-swift/SKILL.md",
+      "title": "Write Swift",
+      "sha256": "92a6b1b66e42e1e9b7c5816d79e48c8fc5636ba25663b5917b0c1abf167f50bf"
+    }
+  }
+}

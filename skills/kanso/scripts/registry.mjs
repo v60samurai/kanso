@@ -1,0 +1,95 @@
+// The one source for every skill, signal, route and binding rule. The tables in SKILL.md,
+// references/skills-table.md and the README are generated from here by scripts/build.mjs.
+
+const EMIL = 'https://github.com/emilkowalski/skills/tree/main/skills/';
+const JAKUB = 'https://github.com/jakubkrehel/skills/tree/main/skills/';
+
+export const LANES = ['Intake', 'Research', 'Direction', 'Design', 'Marketing', 'Build', 'Motion', 'Break and states',
+  'Motion audit', 'Layout', 'Review', 'Feedback', 'Learn', 'Reference', 'Maintenance', 'Native'];
+
+// kind: step = read in full when its turn comes. ref = read by section, only when a step needs it.
+//       tool = an MCP or API, no SKILL.md. out = never loaded.
+// on: the signal that fires it. No signal means the route alone decides.
+const s = (author, name, lane, kind, on, when, bind = [], url) => ({ author, name, lane, kind, on, when, bind, url });
+const E = (name, ...rest) => ({ ...s('Emil Kowalski', name, ...rest), url: EMIL + name });
+const J = (name, ...rest) => ({ ...s('Jakub Krehel', name, ...rest), url: JAKUB + name });
+
+const EMIL_WINS = 'Project motion tokens win first, then Emil on feel: whether to animate, curve, duration, spring, press scale, stagger, reduced motion. Press scale(0.97), stagger 30 to 80ms, spring bounce 0.2.';
+
+export const SKILLS = [
+  E('ui-research', 'Research', 'step', 'research', 'New screen, flow or product, or "how do the best apps do this?"',
+    ['Mobbin is the product source. Link every reference. End in one recommendation.']),
+  s('Mobbin', 'Mobbin MCP', 'Research', 'tool', 'research', 'Primary product reference for ui-research',
+    ['Search flows, screens and website sections. Save picks to one Mobbin collection per project, with a comment on why each was saved. Give a link for each.',
+      'If it is down or thin, raise the signal mobbin-thin.'], 'https://mobbin.com/mcp'),
+  J('explain-interface', 'Research', 'step', 'how-built', 'Harshit asks how a reference site, effect or animation was built'),
+  s('Taste Labs', 'Taste Search', 'Research', 'tool', 'taste-api', 'Landing page or visual direction, and only if the API is configured',
+    ['Optional. Landing pages only.'], 'https://tastelabs.com/blog/introducing-the-taste-search-api'),
+  s('Refero', 'refero-design', 'Research', 'step', 'mobbin-thin', 'Mobbin is down or thin, and Refero is connected',
+    ['Use the Refero MCP (https://api.refero.design/mcp) with this skill. If it is not connected, say so and go on with what Mobbin gave.'],
+    'https://github.com/referodesign/refero_skill'),
+  E('animation-vocabulary', 'Direction', 'step', 'unnamed-motion', 'A motion is described without its name'),
+  E('prototype', 'Direction', 'step', 'undecided', 'The screen or flow direction is undecided',
+    ['2 to 4 directions on an isolated surface. Never touch production code before the pick.', 'Stop at G1. Harshit picks. Never rank the versions as the choice.']),
+  J('variant', 'Direction', 'step', 'options', 'One existing component needs options',
+    ['3 versions of the one component in the real page, on one axis: structure, density, emphasis, type or voice.', 'Stop at G1. Harshit picks.']),
+  s('Paper', 'Paper MCP', 'Design', 'tool', 'design-pass', 'The job needs a design pass', [], 'https://paper.design/docs/components'),
+  s('Benji Taylor', 'stageshow', 'Marketing', 'step', 'faux-ui', 'Faux product UI for a hero, feature card or docs visual',
+    ['Marketing visuals only. It does not review app screens.'], 'https://github.com/benjitaylor/skills/tree/main/stageshow'),
+  E('pick-ui-library', 'Build', 'step', 'gap', "A need coss ui and Animate UI can't meet: charts, drag and drop, long lists",
+    ['Only for the gap. coss ui and Animate UI stay the default for components and motion.']),
+  E('ask-sonner', 'Build', 'step', 'sonner', "The project uses Sonner (coss ui's toast is Base UI, not Sonner)"),
+  J('build-design', 'Build', 'step', 'design-pass', 'Building from the approved Paper frames',
+    ['The approved Paper frames are the design. Map them onto existing tokens and components, compare the render with the frames at 390px and 1440px, and list every deviation for Harshit.',
+      'States come before any UI: list loading, empty, error and full states first.']),
+  J('better-ui', 'Build', 'ref', 'surfaces', 'Surfaces, radius, shadows, icons'),
+  J('better-typography', 'Build', 'ref', 'text', 'Setting or reviewing text'),
+  J('better-colors', 'Build', 'ref', 'color', 'Token names and contrast', ['Never generate a new palette under token lock.']),
+  J('better-layout', 'Build', 'ref', 'layout', 'Grouping, alignment, responsive structure'),
+  J('better-writing', 'Build', 'ref', 'copy', 'Labels, errors, empty states'),
+  E('animate', 'Motion', 'step', 'moves', 'Anything moves', [EMIL_WINS]),
+  E('choreograph', 'Motion', 'step', 'together', 'Several elements move together', [EMIL_WINS]),
+  E('gestures', 'Motion', 'step', 'finger', 'The finger drives it: drag, swipe, sheet',
+    [EMIL_WINS, 'Read apple-design by section for the reasoning on springs, momentum, sheets, materials and depth.']),
+  E('apple-design', 'Motion', 'ref', 'finger', 'Springs, momentum, sheets, materials, depth',
+    ["Adds reasoning. Never sets values against Emil's tables."]),
+  J('better-motion', 'Motion', 'ref', 'moves', 'Icon swaps, shared layout, animated height, first-render skips',
+    ["Use only its recipes Emil doesn't spell out: icon cross-fades, shared layoutId, animated height, AnimatePresence mode, skipping state animation on first render. Use Emil's values in them: press 0.97 not 0.96, stagger 30 to 80ms not 100ms, bounce 0.2 not 0."]),
+  E('break-ui', 'Break and states', 'step', 'breaks', 'Every build. In polish, when worst-case data is the problem',
+    ['Worst-case data in the real UI behind a dev-only toggle, with a fix per break. This skill owns the fixes.']),
+  J('break', 'Break and states', 'step', 'scenarios', 'One component needs every scenario side by side',
+    ['One component on a harness page. Report, and fix only when asked. Findings go to the owner it names, and fixes follow break-ui.']),
+  J('state-machine', 'Break and states', 'step', 'states', 'A component with many states'),
+  E('interrupt-ui', 'Motion audit', 'step', 'opens', 'Anything opens and closes'),
+  E('animation-performance', 'Motion audit', 'step', 'stutters', 'It stutters or drops frames'),
+  E('review-animations', 'Motion audit', 'step', 'moves', 'Every build with motion. Loops until Approve',
+    ['The only motion judge. It settles every motion value.', 'Report the verdict as block or approve. Three blocks in a row stop the run.']),
+  E('fix-layout-shift', 'Layout', 'step', 'jumps', 'Every build. In polish, when something jumps',
+    ['At 390px and 1440px, on a slow connection with the cache off.']),
+  J('viewport-audit', 'Layout', 'step', 'widths', 'Every build. In polish, when a width breaks',
+    ['Every width between 390 and 1440.']),
+  E('mobile-native', 'Layout', 'step', 'phone', 'It runs in a phone browser'),
+  J('better-interface', 'Review', 'step', 'whole', 'Audit of a whole screen, flow or app',
+    ['One ranked report. Motion findings go to review-animations.']),
+  J('interface-review', 'Review', 'step', 'diff', 'Gate on the branch diff. In an audit, when the scope is a diff',
+    ['Review the diff. Motion findings go to review-animations.', 'It hands severity and the verdict to better-interface. Read that skill for the scale, and only the domain skills the diff touches.']),
+  J('better-accessibility', 'Review', 'step', 'a11y', 'Keyboard, focus, ARIA or forms need a deeper check, or an accessibility ask',
+    ['Against WCAG 2.2.']),
+  s('Benji Taylor', 'agentation', 'Feedback', 'step', 'annotates', 'Harshit annotates the running UI',
+    ['Map each note to its element and file, fix it, re-run the interface gate, then resolve the note.', 'Only Harshit annotates. Install the toolbar from source only when he asks.'],
+    'https://github.com/benjitaylor/agentation/tree/main/skills/agentation'),
+  s('Benji Taylor', 'agentation-self-driving', 'Feedback', 'out', null, 'Never. Feedback comes from Harshit, not from an agent', [],
+    'https://github.com/benjitaylor/agentation/tree/main/skills/agentation-self-driving'),
+  E('learn-taste', 'Learn', 'step', 'learn', 'End of every build',
+    ['Propose rules under Motion, Layout and Data. Write none before G3.']),
+  E('emil-design-eng', 'Reference', 'ref', 'detail', 'Polish details no narrower skill covers, and the whole-app polish pass'),
+  E('ask-emil', 'Reference', 'ref', 'which-emil', "Harshit asks which of Emil's skills fits. Kanso already keeps its split"),
+  E('remove-animations', 'Maintenance', 'step', 'over-animated', 'After ship, the app feels slow or over-animated'),
+  E('improve-animations', 'Maintenance', 'step', 'motion-work', 'After ship, motion across the app needs work', ['Read-only plans.']),
+  E('find-animation-opportunities', 'Maintenance', 'step', 'static', 'After ship, the app feels static', ['Read-only. Build what Harshit accepts with animate.']),
+  J('upskill', 'Maintenance', 'step', 'sessions', 'Several sessions on the project are done', ['Propose skills, hooks and automations. Write none without a yes.']),
+  J('afk', 'Maintenance', 'step', 'away', 'Harshit says he is stepping away',
+    ['Work on a local branch and leave a short report.', "G4 outranks this skill's own commit step: leave the work uncommitted on the branch, and list the files of each change in the report, unless Harshit asked for commits when he left."]),
+  E('animate-expo', 'Native', 'step', 'react-native', 'React Native or Expo'),
+  E('write-swift', 'Native', 'step', 'swift', 'Swift or SwiftUI'),
+];
